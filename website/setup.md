@@ -152,6 +152,18 @@ only detect GPUs that Docker exposes to the container — if the host runtime or
 device passthrough is not configured, Cookbook sees the iGPU, another card, or
 CPU instead of your intended GPU.
 
+**Windows Compose separator.** When you run `docker compose` from Windows
+PowerShell or Command Prompt, separate files in `COMPOSE_FILE` with a
+semicolon (`;`), not a colon:
+
+```dotenv
+COMPOSE_FILE=docker-compose.yml;docker/gpu.nvidia.yml
+```
+
+When you run Compose from a Linux or WSL shell, use the colon-separated form
+shown elsewhere in this guide. The same distinction is documented in
+[.env.example](../.env.example).
+
 For NVIDIA, `scripts/check-docker-gpu.sh` diagnoses GPU passthrough and can
 optionally install the host runtime or update `.env`.
 
